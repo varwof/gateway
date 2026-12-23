@@ -173,6 +173,7 @@ func NewProxyListener(cfg ListenerConfig, crlCache *gw.CRLCache, ocspCache *gw.O
 			nonces = gw.NewReplayNonceStore(0, 0)
 		}
 		verifier.SetBearerPolicy(cfg.TLS.JWTIssuer, cfg.TLS.JWTAudience, nonces)
+		verifier.SetRequirePQC(cfg.TLS.RequirePQCEnabled())
 		p.jwtVerifier = verifier
 	}
 	p.state.Store(ProxyStopped)

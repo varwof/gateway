@@ -4,6 +4,8 @@ filippo.io/edwards25519 v1.2.0/go.mod h1:xzAOLCNug/yB62zG1bQ8uziwrIqIuxhctzJT18Q
 github.com/BurntSushi/toml v0.3.1/go.mod h1:xHWCNGjB5oqiDr8zfno3MHue2Ht5sIBksp03qcyfWMU=
 github.com/census-instrumentation/opencensus-proto v0.2.1/go.mod h1:f6KPmirojxKA12rnyqOA5BBL4O983OfeGPqjHWSTneU=
 github.com/client9/misspell v0.3.4/go.mod h1:qj6jICC3Q7zFZvVWo7KLAzC3yx5G7kyvSDkc90ppPyw=
+github.com/cloudflare/circl v1.6.4 h1:pOXuDTCEYyzydgUpQ0CQz3LsinKjiSk6nNP5Lt5K64U=
+github.com/cloudflare/circl v1.6.4/go.mod h1:YxarevkLlbaHuWsxG6vmYNWBEsSp4pnp7j+4VljMavY=
 github.com/cncf/udpa/go v0.0.0-20191209042840-269d4d468f6f/go.mod h1:M8M6+tZqaGXZJjfX53e64911xZQV5JYwmTeXPW+k8Sc=
 github.com/davecgh/go-spew v1.1.0/go.mod h1:J7Y8YcW2NihsgmVo/mv3lAwl/skON4iLHjSsI+c5H38=
 github.com/davecgh/go-spew v1.1.1/go.mod h1:J7Y8YcW2NihsgmVo/mv3lAwl/skON4iLHjSsI+c5H38=
@@ -68,14 +70,10 @@ github.com/stretchr/testify v1.11.1 h1:7s2iGBzp5EwR7/aIZr8ao5+dra3wiQyKjjFuvgVKu
 github.com/stretchr/testify v1.11.1/go.mod h1:wZwfW3scLgRK+23gO65QZefKpKQRnfz6sD981Nm4B6U=
 github.com/tjfoc/gmsm v1.4.1 h1:aMe1GlZb+0bLjn+cKTPEvvn9oUEBlJitaZiiBwsbgho=
 github.com/tjfoc/gmsm v1.4.1/go.mod h1:j4INPkHWMrhJb38G+J6W4Tw0AbuN8Thu3PbdVYhVcTE=
-github.com/varwof/gateway-core v0.5.2 h1:xzbEWCLwze365uaS6fg1II8RIaco9AyK9ITC9SS1CUQ=
-github.com/varwof/gateway-core v0.5.2/go.mod h1:1eejV3GJlhPVedL9nmq9tJnJS5kX0N8VooX6VkagE2k=
 github.com/varwof/pkcs7 v0.1.0 h1:zA8ZZtJqosoUvzuqB1dapf0x6VazcmSE6j9IkyEbS0Q=
 github.com/varwof/pkcs7 v0.1.0/go.mod h1:5ZDmWtTHfGamWu4DP3EutQF1MOHoMzSRovXWYbSg8qQ=
 github.com/varwof/register v0.1.0 h1:zgjSc44LPfGjJVWzHZjQZ76AG8ZhDMi9lYl4CKO9iCI=
 github.com/varwof/register v0.1.0/go.mod h1:0U/o9B53AqmuQD5Yj1kOJzFssE6ItnLZFgxH5SYqFq4=
-github.com/varwof/types v0.7.1 h1:hXC46JfkiEpbnai/4QxH9OqZAw6OJ25WEXbHZXTjppo=
-github.com/varwof/types v0.7.1/go.mod h1:kMpDf3NfwRGSd7OKAH6m6U41A78ITv4RwniSs+1U3Zs=
 github.com/yuin/goldmark v1.4.13/go.mod h1:6yULJ656Px+3vBD8DxQVa3kxgyrAnzto9xy5taEt/CY=
 go.etcd.io/bbolt v1.5.0 h1:S7GAl7Fxv12yohbwFfIbQCGDWbQbtDGPET4P/bD4lxU=
 go.etcd.io/bbolt v1.5.0/go.mod h1:mkltfYE5aUHQxUct9N9V+Kp7aSjFqjgrhcXIS70Lrdk=

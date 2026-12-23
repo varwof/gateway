@@ -12,6 +12,7 @@ require (
 )
 
 require (
+	github.com/cloudflare/circl v1.6.4 // indirect
 	github.com/go-logr/logr v1.4.3 // indirect
 	github.com/go-task/slim-sprig v0.0.0-20230315185526-52ccab3ef572 // indirect
 	github.com/golang/protobuf v1.5.4 // indirect
@@ -35,3 +36,7 @@ require (
 	golang.org/x/tools v0.47.0 // indirect
 	google.golang.org/protobuf v1.36.11 // indirect
 )
+
+replace github.com/varwof/types => ../types
+
+replace github.com/varwof/gateway-core => ../gateway-core
