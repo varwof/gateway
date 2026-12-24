@@ -482,6 +482,7 @@ func (m *Mapping) handleConn(incoming net.Conn) {
 			AllowRoles:                     m.cfg.TLS.AllowRoles,
 			CheckScope:                     gw.CheckFullChain,
 			RequireAIC:                     m.cfg.RequireAICEnabled(),
+			RequirePQC:                     m.cfg.TLS.RequirePQCEnabled(),
 			RequireSPIFFE:                  m.cfg.TLS.RequireSPIFFEEnabled(),
 			AllowedSPIFFEIDs:               m.cfg.TLS.AllowedSPIFFEIDs,
 			SPIFFETrustDomain:              m.cfg.TLS.SPIFFETrustDomain,

@@ -130,6 +130,8 @@
 | `mode` | string | — | TLS 认证模式：`none` / `server` / `mtls`。`protocol=h3/quic` 时缺省由 `ca_cert_file` 是否存在推导（有→`mtls`，无→`server`），其余协议缺省为 `none` |
 | `ca_cert_file` | string | 必填(mtls) | CA 证书路径 |
 | `jwt_ca_file` | string | — | **可选**。AIC-JWT Bearer 信任根 CA 证书路径（HTTP 专用）。设置后，未携带 mTLS 客户端证书的请求可用 `Authorization: Bearer <AIC-JWT>` 认证；mTLS 证书优先。留空禁用 Bearer 认证。kid 约定与 X.509 载体一致（`base64url(SHA-256(SPKI))`），与 core `/.well-known/jwks.json` 绑定相同 |
+| `allow_unconstrained_bearer` | bool | `false` | 显式允许不接受 DPoP/mTLS/WPT proof-of-possession 的裸 AIC-JWT bearer。默认 `false`，`cnf` 存在但没有验证 proof 时 fail-closed |
+| `require_pqc` | bool | `false` | 启用 AIC -03 `pqc-required` 策略：AIC-JWT 与 X.509 路径上的签名和 subject key 必须是 ML-DSA / Composite ML-DSA |
 | `cert_file` | string | — | 服务端证书 |
 | `key_file` | string | — | 服务端私钥 |
 | `crl_url` | string | — | CRL 分发点 URL |

@@ -99,6 +99,8 @@ func writeCAFile(t *testing.T, cert *x509.Certificate) string {
 	return path
 }
 
+func boolPtr(b bool) *bool { return &b }
+
 // newJWTProxyListener builds a plain-HTTP ProxyListener whose bearer auth
 // trusts the given CA (via TLS.JWTCAFile config loading).
 func newJWTProxyListener(t *testing.T, caCert *x509.Certificate) *ProxyListener {
@@ -110,7 +112,10 @@ func newJWTProxyListener(t *testing.T, caCert *x509.Certificate) *ProxyListener 
 		Name:     "test-jwt",
 		Listen:   "127.0.0.1:0",
 		Protocol: ProtocolHTTP2,
-		TLS:      &gw.TLSConfig{JWTCAFile: writeCAFile(t, caCert)},
+		TLS: &gw.TLSConfig{
+			JWTCAFile:                writeCAFile(t, caCert),
+			AllowUnconstrainedBearer: boolPtr(true),
+		},
 		Routes: []RouteConfig{
 			{Path: "/*", Target: backendURL},
 		},
@@ -176,10 +181,11 @@ func newJWTProxyListenerTLS(t *testing.T, caCert *x509.Certificate, caKey *ecdsa
 		Listen:   "127.0.0.1:0",
 		Protocol: ProtocolHTTP2,
 		TLS: &gw.TLSConfig{
-			Mode:      gw.TLSModeServer,
-			JWTCAFile: writeCAFile(t, caCert),
-			CertFile:  certFile,
-			KeyFile:   keyFile,
+			Mode:                     gw.TLSModeServer,
+			JWTCAFile:                writeCAFile(t, caCert),
+			AllowUnconstrainedBearer: boolPtr(true),
+			CertFile:                 certFile,
+			KeyFile:                  keyFile,
 		},
 		Routes: []RouteConfig{
 			{Path: "/*", Target: backendURL},

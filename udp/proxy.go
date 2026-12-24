@@ -613,6 +613,7 @@ func (p *UDPProxy) handleDTLSConn(dtlsConn net.Conn) {
 			AllowRoles:                     p.cfg.AllowRoles(),
 			CheckScope:                     gw.CheckFullChain,
 			RequireAIC:                     p.cfg.RequireAICEnabled(),
+			RequirePQC:                     p.cfg.TLS.RequirePQCEnabled(),
 			RequireSPIFFE:                  p.cfg.TLS.RequireSPIFFEEnabled(),
 			AllowedSPIFFEIDs:               p.cfg.TLS.AllowedSPIFFEIDs,
 			SPIFFETrustDomain:              p.cfg.TLS.SPIFFETrustDomain,

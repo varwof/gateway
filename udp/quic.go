@@ -255,6 +255,7 @@ func (q *QUICProxy) handleConnection(conn quic.Connection) {
 			AllowRoles:                     q.cfg.AllowRoles(),
 			CheckScope:                     gw.CheckFullChain,
 			RequireAIC:                     q.cfg.RequireAICEnabled(),
+			RequirePQC:                     q.cfg.TLS.RequirePQCEnabled(),
 			RequireSPIFFE:                  q.cfg.TLS.RequireSPIFFEEnabled(),
 			AllowedSPIFFEIDs:               q.cfg.TLS.AllowedSPIFFEIDs,
 			SPIFFETrustDomain:              q.cfg.TLS.SPIFFETrustDomain,

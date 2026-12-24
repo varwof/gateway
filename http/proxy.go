@@ -174,6 +174,7 @@ func NewProxyListener(cfg ListenerConfig, crlCache *gw.CRLCache, ocspCache *gw.O
 		}
 		verifier.SetBearerPolicy(cfg.TLS.JWTIssuer, cfg.TLS.JWTAudience, nonces)
 		verifier.SetRequirePQC(cfg.TLS.RequirePQCEnabled())
+		verifier.SetAllowUnconstrainedBearer(cfg.TLS.AllowUnconstrainedBearerEnabled())
 		p.jwtVerifier = verifier
 	}
 	p.state.Store(ProxyStopped)
@@ -589,6 +590,8 @@ func (p *ProxyListener) handleRequest(w http.ResponseWriter, r *http.Request) {
 			OCSPCache:              p.ocspCache,
 			CheckScope:             gw.CheckFullChain,
 			RequireAIC:             p.cfg.TLS.RequireAICEnabled(),
+			RequirePQC:             p.cfg.TLS.RequirePQCEnabled(),
+			Bearer:                 bearer,
 			RequireSPIFFE:          p.cfg.TLS.RequireSPIFFEEnabled(),
 			AllowedSPIFFEIDs:       p.cfg.TLS.AllowedSPIFFEIDs,
 			SPIFFETrustDomain:      p.cfg.TLS.SPIFFETrustDomain,
