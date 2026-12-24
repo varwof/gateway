@@ -5,9 +5,9 @@ go 1.26.2
 require (
 	github.com/pion/dtls/v2 v2.2.12
 	github.com/quic-go/quic-go v0.48.2
-	github.com/varwof/gateway-core v0.5.2
+	github.com/varwof/gateway-core v0.6.0
 	github.com/varwof/register v0.1.0
-	github.com/varwof/types v0.7.1
+	github.com/varwof/types v0.8.0
 	golang.org/x/net v0.56.0
 )
 
@@ -36,7 +36,3 @@ require (
 	golang.org/x/tools v0.47.0 // indirect
 	google.golang.org/protobuf v1.36.11 // indirect
 )
-
-replace github.com/varwof/types => ../types
-
-replace github.com/varwof/gateway-core => ../gateway-core

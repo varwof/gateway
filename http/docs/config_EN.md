@@ -129,6 +129,9 @@ Unified TLS/mTLS configuration block (all fields of the legacy `MTLSConfig` are 
 |------|------|--------|------|
 | `mode` | string | — | TLS authentication mode: `none` / `server` / `mtls`. For `protocol=h3/quic` the default is derived from whether `ca_cert_file` is present (present → `mtls`, absent → `server`); for other protocols the default is `none` |
 | `ca_cert_file` | string | Required (mtls) | CA certificate path |
+| `jwt_ca_file` | string | — | **Optional.** CA bundle for AIC-JWT bearer trust (HTTP only). When set, requests without an mTLS client certificate may use `Authorization: Bearer <AIC-JWT>`; mTLS wins when both are present. Empty disables bearer auth. `kid` is the base64url SHA-256 of the SPKI, matching core `/.well-known/jwks.json` |
+| `allow_unconstrained_bearer` | bool | `false` | Explicitly allow bare AIC-JWT bearer without DPoP/mTLS/WPT proof-of-possession; default `false` fails closed when `cnf` has no verified proof |
+| `require_pqc` | bool | `false` | Enable the AIC -03 `pqc-required` profile: signatures and subject keys on the AIC-JWT and X.509 paths must be ML-DSA / Composite ML-DSA |
 | `cert_file` | string | — | Server certificate |
 | `key_file` | string | — | Server private key |
 | `crl_url` | string | — | CRL distribution point URL |

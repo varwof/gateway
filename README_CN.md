@@ -48,6 +48,19 @@ go build -o gateway .
 
 通用特性：CRL/OCSP 实时吊销检查、AIC 能力验证、结构化日志、Prometheus 指标、热重载、管理 API。
 
+## PQC 支持与限制
+
+- **PQC 部署：** 网关将 `TLS.RequirePQC` 传给准入管线和 AIC-JWT 验证器。
+  X.509 AIC 与 AIC-JWT 验证跟随 `gateway-core v0.6.0` / `types v0.8.0`：
+  纯 ML-DSA-44/65/87、Composite ML-DSA（16/18，brainpool 组合 fail-closed）、
+  ML-DSA JOSE/AKP，以及 PQC 感知的 credential bundle 与证据签名。
+- **Bearer proof-of-possession：** `TLS.AllowUnconstrainedBearer` 为显式
+  opt-in；未设置时，带 `cnf` 的 token 需要 DPoP/mTLS/WPT proof。
+- **限制：** Go `crypto/tls` 尚未支持 ML-DSA/Composite 的 `CertificateVerify`
+  或证书链验证，PQC X.509 验证在应用层完成（PQC credential bundle 回退需要显式
+  roots）。未启用 Composite JOSE；SLH-DSA 和 ML-KEM 不在本版范围；多跳委托
+  （`chain_depth > 0`）会被 fail-closed 拒绝。
+
 gateway 是 varwof 生态的**前端接入层**。本项目是 [Open Invention Network](https://openinventionnetwork.com/) 成员。
 
 ## 贡献

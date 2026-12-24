@@ -58,6 +58,21 @@ go build -o gateway .
 
 Common: CRL/OCSP real-time revocation, AIC capability verification, structured logging (slog), Prometheus metrics, hot reload (SIGHUP), management API.
 
+## PQC support and limitations
+
+- **PQC deployment:** the gateways pass `TLS.RequirePQC` to the admission
+  pipeline and AIC-JWT verifier.  X.509 AIC and AIC-JWT verification follows
+  `gateway-core v0.6.0` / `types v0.8.0`: pure ML-DSA-44/65/87, Composite
+  ML-DSA (16 of 18; brainpool variants fail closed), ML-DSA JOSE/AKP, and
+  PQC-aware credential bundles and evidence signing.
+- **Bearer proof-of-possession:** `TLS.AllowUnconstrainedBearer` is explicit
+  opt-in; when omitted, `cnf` tokens require DPoP/mTLS/WPT proof.
+- **Limitations:** Go `crypto/tls` does not yet verify ML-DSA/Composite
+  `CertificateVerify` or certificate chains, so PQC X.509 verification is
+  application-layer (with explicit roots for PQC credential-bundle fallback).
+  Composite JOSE is not enabled; SLH-DSA and ML-KEM are out of scope;
+  multi-level delegation (`chain_depth > 0`) is rejected fail-closed.
+
 ## Ecosystem
 
 ```mermaid

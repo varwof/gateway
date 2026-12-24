@@ -9,7 +9,7 @@ import (
 )
 
 // Set via -ldflags -X main.version=x.y.z (CI/CD) or hardcoded default.
-var version = "0.1.0"
+var version = "0.3.0"
 
 // Set via -ldflags -X main.commit=<git rev> -X main.buildTime=<ISO8601>.
 var commit = "unknown"
